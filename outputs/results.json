@@ -1,0 +1,260 @@
+{
+  "n_samples": 569,
+  "n_features": 30,
+  "class_counts": {
+    "benign": 357,
+    "malignant": 212
+  },
+  "n_train": 455,
+  "n_test": 114,
+  "baseline_cm": {
+    "TN": 71,
+    "FP": 1,
+    "FN": 3,
+    "TP": 39
+  },
+  "baseline_auc": 0.996031746031746,
+  "classweight_natural": [
+    {
+      "Model": "Logistic Regression (baseline)",
+      "Accuracy": 0.9649,
+      "Precision": 0.975,
+      "Recall": 0.9286,
+      "F1": 0.9512,
+      "Balanced Acc": 0.9573,
+      "ROC-AUC": 0.996,
+      "PR-AUC": 0.9943
+    },
+    {
+      "Model": "Logistic Regression (class_weight=balanced)",
+      "Accuracy": 0.9737,
+      "Precision": 0.9756,
+      "Recall": 0.9524,
+      "F1": 0.9639,
+      "Balanced Acc": 0.9692,
+      "ROC-AUC": 0.9954,
+      "PR-AUC": 0.9931
+    }
+  ],
+  "imb_counts": {
+    "n": 382,
+    "malignant": 25,
+    "share": 0.06544502617801047
+  },
+  "imbalance_table": [
+    {
+      "Model": "Always predict 'benign' (dummy)",
+      "Accuracy": 0.9346,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "Balanced Acc": 0.5,
+      "ROC-AUC": 0.5,
+      "PR-AUC": 0.0654
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9906,
+      "Precision": 1.0,
+      "Recall": 0.856,
+      "F1": 0.9167,
+      "Balanced Acc": 0.928,
+      "ROC-AUC": 0.9931,
+      "PR-AUC": 0.9663
+    },
+    {
+      "Model": "Logistic Regression (balanced)",
+      "Accuracy": 0.9843,
+      "Precision": 0.881,
+      "Recall": 0.92,
+      "F1": 0.8875,
+      "Balanced Acc": 0.9544,
+      "ROC-AUC": 0.9922,
+      "PR-AUC": 0.9546
+    },
+    {
+      "Model": "Decision Tree (depth 4)",
+      "Accuracy": 0.9754,
+      "Precision": 0.8394,
+      "Recall": 0.816,
+      "F1": 0.8108,
+      "Balanced Acc": 0.9013,
+      "ROC-AUC": 0.9087,
+      "PR-AUC": 0.6985
+    },
+    {
+      "Model": "Decision Tree (depth 4, balanced)",
+      "Accuracy": 0.9665,
+      "Precision": 0.7557,
+      "Recall": 0.808,
+      "F1": 0.762,
+      "Balanced Acc": 0.8928,
+      "ROC-AUC": 0.8928,
+      "PR-AUC": 0.6264
+    }
+  ],
+  "threshold_table": [
+    {
+      "Setting": "Default threshold (0.5)",
+      "Threshold": 0.5,
+      "Precision": 1.0,
+      "Recall": 0.88,
+      "F1": 0.9362
+    },
+    {
+      "Setting": "Tuned threshold (0.17)",
+      "Threshold": 0.1667,
+      "Precision": 0.96,
+      "Recall": 0.96,
+      "F1": 0.96
+    }
+  ],
+  "tuning_table": [
+    {
+      "Model": "Logistic Regression",
+      "Search space": "C (9 values) x class_weight",
+      "Best parameters": {
+        "C": 0.3,
+        "class_weight": "balanced"
+      },
+      "Best CV F1": 0.9672
+    },
+    {
+      "Model": "Decision Tree",
+      "Search space": "max_depth x min_samples_leaf x criterion x class_weight",
+      "Best parameters": {
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 5,
+        "min_samples_leaf": 5
+      },
+      "Best CV F1": 0.9378
+    }
+  ],
+  "comparison": [
+    {
+      "Model": "Logistic Regression (tuned)",
+      "Rank": 1,
+      "CV F1": 0.9672,
+      "CV F1 std": 0.0199,
+      "CV Recall": 0.9588,
+      "Accuracy": 0.9825,
+      "Precision": 0.9762,
+      "Recall": 0.9762,
+      "F1": 0.9762,
+      "Balanced Acc": 0.9812,
+      "ROC-AUC": 0.9974,
+      "PR-AUC": 0.996,
+      "Train Acc": 0.9824,
+      "Acc gap (train-test)": -0.0
+    },
+    {
+      "Model": "Logistic Regression (baseline)",
+      "Rank": 2,
+      "CV F1": 0.964,
+      "CV F1 std": 0.0207,
+      "CV Recall": 0.9529,
+      "Accuracy": 0.9649,
+      "Precision": 0.975,
+      "Recall": 0.9286,
+      "F1": 0.9512,
+      "Balanced Acc": 0.9573,
+      "ROC-AUC": 0.996,
+      "PR-AUC": 0.9943,
+      "Train Acc": 0.9868,
+      "Acc gap (train-test)": 0.0219
+    },
+    {
+      "Model": "Logistic Regression (balanced)",
+      "Rank": 3,
+      "CV F1": 0.9616,
+      "CV F1 std": 0.0241,
+      "CV Recall": 0.9588,
+      "Accuracy": 0.9737,
+      "Precision": 0.9756,
+      "Recall": 0.9524,
+      "F1": 0.9639,
+      "Balanced Acc": 0.9692,
+      "ROC-AUC": 0.9954,
+      "PR-AUC": 0.9931,
+      "Train Acc": 0.9868,
+      "Acc gap (train-test)": 0.0131
+    },
+    {
+      "Model": "Random Forest (extra)",
+      "Rank": 4,
+      "CV F1": 0.9489,
+      "CV F1 std": 0.021,
+      "CV Recall": 0.9353,
+      "Accuracy": 0.9649,
+      "Precision": 1.0,
+      "Recall": 0.9048,
+      "F1": 0.95,
+      "Balanced Acc": 0.9524,
+      "ROC-AUC": 0.9942,
+      "PR-AUC": 0.9911,
+      "Train Acc": 1.0,
+      "Acc gap (train-test)": 0.0351
+    },
+    {
+      "Model": "Decision Tree (tuned)",
+      "Rank": 5,
+      "CV F1": 0.9378,
+      "CV F1 std": 0.0297,
+      "CV Recall": 0.9294,
+      "Accuracy": 0.9035,
+      "Precision": 0.8974,
+      "Recall": 0.8333,
+      "F1": 0.8642,
+      "Balanced Acc": 0.8889,
+      "ROC-AUC": 0.9076,
+      "PR-AUC": 0.912,
+      "Train Acc": 0.9626,
+      "Acc gap (train-test)": 0.0591
+    },
+    {
+      "Model": "Decision Tree (no limits)",
+      "Rank": 6,
+      "CV F1": 0.8962,
+      "CV F1 std": 0.0447,
+      "CV Recall": 0.8941,
+      "Accuracy": 0.9298,
+      "Precision": 0.9048,
+      "Recall": 0.9048,
+      "F1": 0.9048,
+      "Balanced Acc": 0.9246,
+      "ROC-AUC": 0.9246,
+      "PR-AUC": 0.8537,
+      "Train Acc": 1.0,
+      "Acc gap (train-test)": 0.0702
+    }
+  ],
+  "top_coefficients": {
+    "area error": 0.563,
+    "worst concavity": 0.58,
+    "worst concave points": 0.581,
+    "worst perimeter": 0.582,
+    "worst area": 0.627,
+    "mean concave points": 0.633,
+    "worst radius": 0.675,
+    "worst symmetry": 0.703,
+    "radius error": 0.781,
+    "worst texture": 0.941
+  },
+  "best_model": "Logistic Regression (tuned)",
+  "final_metrics": {
+    "Accuracy": 0.9824561403508771,
+    "Precision": 0.9761904761904762,
+    "Recall": 0.9761904761904762,
+    "F1": 0.9761904761904762,
+    "Balanced Acc": 0.9811507936507937,
+    "ROC-AUC": 0.9973544973544973,
+    "PR-AUC": 0.996031746031746
+  },
+  "final_cm": {
+    "TN": 71,
+    "FP": 1,
+    "FN": 1,
+    "TP": 41
+  }
+}
